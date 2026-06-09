@@ -1,0 +1,43 @@
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.portfolio_border p {
+  --angle: 0deg;
+  display: inline-block;
+  font-family: "Nova Mono", monospace;
+  font-size: 4.7rem;
+  position: relative;
+
+  letter-spacing: -10.7px;
+  -webkit-transform: scale(1, 0.9);
+  z-index: 8;
+  padding-inline: 20px;
+  background-image: conic-gradient(from var(--angle), red, rgb(255, 119, 0), yellow, rgb(0, 255, 0), rgb(0, 191, 255), rgb(255, 0, 255), red);
+  animation: 4s spin linear infinite;
+
+  background-clip: text;
+  color: transparent;
+  filter: blur(0.1rem);
+}
+
+@keyframes spin {
+  from {
+    --angle: 0deg;
+  }
+  to {
+    --angle: 360deg;
+  }
+}
+
+.portfolio_border {
+  position: absolute;
+  top: -17.2px;
+  left: -25.7px;
+}
+
+.shrink {
+  position: relative;
+}

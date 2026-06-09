@@ -1,0 +1,96 @@
+.burger_menu {
+  position: relative;
+  width: 60px;
+  height: 60px;
+
+  margin-left: 400px;
+  margin-top: 30px;
+}
+
+.burger_menu svg {
+  width: 60px;
+  height: 60px;
+}
+
+.burger {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60px;
+  height: 60px;
+  border: none;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  cursor: pointer;
+}
+
+header .menu {
+  display: none;
+}
+
+.line {
+  display: block;
+  width: 30px;
+  height: 3px;
+  background-color: var(--color-text);
+  border-radius: 100px;
+  margin: 4px 0;
+  transition: 0.2s;
+}
+
+.burger.active .line:nth-child(1) {
+  transform: rotate(45deg) translate(7px, 7px);
+  transition: 0.2s linear;
+}
+
+.burger.active .line:nth-child(2) {
+  opacity: 0;
+  transition: 0.1s linear;
+}
+
+.burger.active .line:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -7px);
+  transition: 0.2s linear;
+}
+
+nav.active .menu {
+  display: block;
+
+  position: absolute;
+  top: -40px;
+  right: -30px;
+  width: 250px;
+  scale: 80%;
+
+  z-index: 99;
+  transition: 0.3s ease;
+}
+
+nav.active .menu li {
+  margin: 25px 0px;
+}
+
+nav.active .menu a {
+  font-size: 24px;
+}
+
+@media (max-width: 999px) {
+  .open-menu {
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+  .open-menu:hover {
+    opacity: 0.8;
+  }
+}
+
+@media (min-width: 1000px) {
+  .burger_menu {
+    display: none;
+  }
+}

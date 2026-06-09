@@ -1,0 +1,287 @@
+*,
+::before,
+::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  interpolate-size: allow-keywords;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2 {
+  line-height: 1.25;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+img,
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+label {
+  display: block;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  background-color: transparent;
+  font-size: max(1em, 16px);
+}
+
+textarea {
+  resize: none;
+  min-height: 4lh;
+}
+
+legend {
+  padding: 0;
+}
+
+select,
+::picker(select) {
+  appearance: base-select;
+}
+
+/************************** Body **************************/
+body {
+  background-color: var(--color-bg);
+}
+
+/************************** Footer **************************/
+footer {
+  width: auto;
+  height: 100px;
+  margin-top: 100px;
+
+  background-image: linear-gradient(to bottom, transparent, rgba(94, 247, 255, 0.6));
+}
+
+/************************** Text **************************/
+h1 {
+  font-family: "Nova Mono", monospace;
+  text-align: center;
+  font-size: 3.5rem;
+  color: var(--color-text);
+}
+
+p {
+  font-family: "Electrolize", sans-serif;
+  color: var(--color-text);
+  font-size: 1.4rem;
+}
+
+a {
+  text-decoration: none;
+}
+
+/************************** Portfolio Text **************************/
+.shrink {
+  animation: shrink ease-out both;
+  animation-timeline: scroll();
+  animation-range: 0 120px;
+}
+
+@keyframes shrink {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(0.8);
+    filter: blur(0.08rem);
+  }
+}
+
+.portfolio_bt:hover {
+  transform: scale(1.1);
+  transition: 0.6s ease;
+}
+
+.portfolio_bt h1:hover {
+  color: var(--color-bg);
+  filter: blur(1rem);
+  transition: 0.4s ease;
+}
+
+.portfolio_bt {
+  transition: 0.6s ease;
+}
+
+.portfolio_bt h1 {
+  transition: 0.4s ease;
+}
+
+/************************** Fade Out **************************/
+
+.fadeOut {
+  animation: effekt ease-out both;
+  animation-timeline: scroll();
+  animation-range: 0 100px;
+}
+
+@keyframes effekt {
+  from {
+    opacity: 100%;
+  }
+  to {
+    opacity: 0%;
+  }
+}
+
+/************************** Fade up **************************/
+
+.fadeUp1 {
+  animation: fadeUp ease-out both;
+  animation-timeline: scroll();
+  animation-range: 30px 200px;
+}
+
+@keyframes fadeUp {
+  from {
+    margin-top: 140px;
+    opacity: 20%;
+  }
+  to {
+    opacity: 100%;
+  }
+}
+
+/************************** H2 **************************/
+
+h2 {
+  font-family: "Audiowide", sans-serif;
+  font-size: 3rem;
+  text-align: center;
+  z-index: -99;
+  margin-bottom: 10px;
+
+  animation: h2gone ease-out both;
+  animation-timeline: scroll();
+  animation-range: 0px 90px;
+}
+
+@keyframes h2gone {
+  from {
+    opacity: 100%;
+    top: 0px;
+  }
+  to {
+    opacity: 0%;
+    scale: 80%;
+  }
+}
+
+.h2_subText {
+  animation: h2_subText_slideIn ease-out both;
+  animation-timeline: scroll();
+  animation-range: 0px 50px;
+  font-family: "Electrolize", sans-serif;
+}
+
+@keyframes h2_subText_slideIn {
+  from {
+    margin-top: 70px;
+    opacity: 90%;
+  }
+  to {
+    margin-top: 90px;
+    opacity: 100%;
+  }
+}
+
+.h2_subText {
+  animation: h2_subText_slideOut ease-out both;
+  animation-timeline: scroll();
+  animation-range: 100px 150px;
+}
+
+@keyframes h2_subText_slideOut {
+  from {
+    opacity: 100%;
+  }
+  to {
+    opacity: 0%;
+  }
+}
+
+/************************** Nav **************************/
+@media (max-width: 999px) {
+  .tema_menu_bt {
+    display: none;
+  }
+}
+
+.menu a {
+  display: block;
+  margin-inline: 12px;
+  padding-block: 8px;
+  padding-inline: 20px;
+  border-radius: 100px;
+
+  border: solid 5px;
+  font-family: "Audiowide", sans-serif;
+  font-size: 1.3rem;
+  text-decoration: none;
+  transition: 0.3s;
+  text-align: center;
+}
+
+.menu a:hover {
+  color: var(--color-index-main);
+  border: solid 5px var(--color-index-main);
+  box-shadow: 0px 0px 15px 2px rgba(94, 247, 255, 0.5);
+  transition: 0.3s ease;
+}
+
+@media (max-width: 999px) {
+  .h2_subText .open-menu {
+    color: var(--color-index-main);
+  }
+}
+
+/************************** Images **************************/
+
+img {
+  border-radius: 20px;
+  margin-top: 40px;
+  margin-bottom: 40px;
+  box-shadow: 3px 3px 10px 2px var(--color-header);
+}
+
+/************************** Youtube Link **************************/
+.youtube_link_text {
+  margin-bottom: -50px;
+  color: #971f1d;
+}
+
+/************************** Forside tekst & Heart **************************/
+.fadeUp_index {
+  animation: fadeUp ease-out both;
+  animation-timeline: scroll();
+  animation-range: 30px 150px;
+}
+
+@keyframes fadeUp {
+  from {
+    margin-top: 140px;
+    opacity: 20%;
+  }
+  to {
+    opacity: 100%;
+  }
+}
